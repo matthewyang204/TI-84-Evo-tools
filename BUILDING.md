@@ -89,3 +89,6 @@ If you want to run the built executable right after build, add the `--run` flag.
 After building, if you want to package an installer, go to the installer/ directory and open the .iss file
 in Inno Setup, and hit Ctrl+F9 (or go to the menu and click Build > Compile). The installer should be in your Output/
 directory.
+
+### Building on macOS
+**TODO**
