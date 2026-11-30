@@ -54,3 +54,38 @@ Afterwards, you can just clone the source code (or get a tarball), enter the dir
 ```bash
 QMAKE=<path/to/qmake> ./build-linux.sh
 ```
+
+### Building on Windows
+The official Windows build of this program is built with the Visual Studio 2019 toolchain and Qt 6.5.3, using the latest Rust toolchain (Rust v1.99.1 as of the time of writing this).
+
+Requirements:
+- A working C++ and linker toolchain (MSVC recommended due to the fact that MinGW might have linking issues later)
+    - VS 2019 or later is recommended, but I believe VS 2015 can also work
+- Qt 6.x SDK
+- Rust toolchain with 2024 Edition support
+- If building the installer, Inno Setup 6 or later
+
+After having installed the components above, open a fresh non-Administrator Command Prompt. If you are using Visual Studio
+(as is supported), source the vcvarsall.bat for your installation. For example, the following loads the Visual Studio 2019
+Community x64 environment:
+```
+"C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
+```
+If you are using MinGW, load it the way you usually would (probably at a bash prompt instead)
+
+Now add your Qt installation to PATH and also set the QMAKE variable to point to your given QMAKE. For example,
+```
+set PATH=C:\Qt\6.5.3\msvc2019_64\bin;%PATH%
+set QMAKE=C:\Qt\6.5.3\msvc2019_64\bin\qmake.exe
+```
+loads the Qt installation at C:\Qt for version 6.5.3 with the VS2019 64-bit toolchain.
+
+Now to build, navigate to the directory where you cloned the repository, and run:
+```
+build.bat
+```
+If you want to run the built executable right after build, add the `--run` flag.
+
+After building, if you want to package an installer, go to the installer/ directory and open the .iss file
+in Inno Setup, and hit Ctrl+F9 (or go to the menu and click Build > Compile). The installer should be in your Output/
+directory.
