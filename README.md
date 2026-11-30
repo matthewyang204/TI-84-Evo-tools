@@ -1,4 +1,8 @@
+<img width="128" alt="main-icon" src="https://github.com/user-attachments/assets/93166f80-b154-4886-9a1a-9d29b8bf64c5" />
+
 # TI-84 Evo Tools
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/d0ed62ae-f211-4083-8d99-a99bc20a5575" />
 
 A native desktop application for working with a TI-84 Evo over USB. It can
 capture the calculator screen, inspect and delete device files, and send
