@@ -50,7 +50,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 Run the installer with the default configuration. After installation, you may need to restart your shell or run `source $HOME/.cargo/env` to add the Rust toolchain to your PATH (I told you so about not using the shell as the PID 1 command in your container!).
 
-Afterwards, you can just clone the source code (or get a tarball), enter the directory, and build it:
+Afterwards, you can just clone the source code (or get a tarball), enter the directory, add your Qt installation to PATH, and build it:
 ```bash
 QMAKE=<path/to/qmake> ./build-linux.sh
 ```
