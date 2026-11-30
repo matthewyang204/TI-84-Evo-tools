@@ -53,6 +53,7 @@ format's 24-bit source-length field.
 ## Requirements
 - Windows 10 or later, macOS 11 Big Sur or later (I believe Catalina also works), and Linux 4.x or later (for binaries)
 - Unsupported but potentially working operating systems include FreeBSD and Haiku OS, but no binaries are provided
+- If not Linux, your user needs to be in the `dialout` or equivalent serial device access group
 
 ## Building
 The build instructions are in [BUILDING.md](Building.md).
