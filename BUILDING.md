@@ -44,6 +44,8 @@ apt install -y \
 ```
 Please use `sudo` as necessary, if you are building on your daily system. If you are building in a container, run them as root.
 
+After this, you will need to use the Qt Online Installer, or if it's a container, mount a Qt installation, to continue, and add it to PATH.
+
 Afterwards, install the Rust toolchain:
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
