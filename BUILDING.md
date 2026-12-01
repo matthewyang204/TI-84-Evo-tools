@@ -91,4 +91,36 @@ in Inno Setup, and hit Ctrl+F9 (or go to the menu and click Build > Compile). Th
 directory.
 
 ### Building on macOS
-**TODO**
+macOS tends to want to target the current version that the build is compiled on. Therefore, it is necessary to have much older SDKs in order to build for them.
+The official macOS builds for this program are compiled with the macOS 11 Big Sur SDK, and is built with Qt 6.5.3 and the latest Rust toolchain. The Intel builds
+target 10.15, but I am not exactly sure if they function correctly there (I have only tested down to Big Sur).
+
+Requirements:
+- A working C++ compiler and linker toolchain (preferrably Apple's Clang-based CommandLineTools)
+- Qt 6.x installed with the official Qt installer (Homebrew builds are a hit-or-miss and often (always) have linking issues when deploying)
+- Rust toolchain with Rust 2024 Edition support
+
+After having installed the tools above, open a fresh Terminal and navigate to the directory where you cloned the repository.
+
+First, add your Qt toolchain to your PATH and also set the QMAKE variable. For example, for a Qt installation at /opt/matthewyang/Qt,
+```
+export PATH=/opt/matthewyang/Qt/6.5.3/macos/bin:$PATH
+export QMAKE=/opt/matthewyang/Qt/6.5.3/macos/bin/qmake
+```
+sets the necessary variables for the build.
+
+Now, if you have another toolchain installed with Homebrew or something, make sure Apple's gets priority. Additionally, set the MACOSX_DEPLOYMENT_TARGET and SDKROOT.
+For example, I would use this for the Apple Silicon build:
+```
+export PATH=/usr/bin:/usr/sbin:$PATH
+export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX11.3.sdk
+export MACOSX_DEPLOYMENT_TARGET=11.0
+```
+
+Now build:
+```
+./build-macos.sh
+```
+If you want to start the program immediately after running it, add the `--run` flag after the command before pressing enter.
+
+The official distribution just compresses the application bundle under `target/bundle/` into a ZIP.
